@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+	EXPERIMENT, not for customers.
+	Documented part: AttachAPN and APNs (Name, AllowedProtocolMask).
+	Undocumented part: keys copied from Apple's carrier-bundle format
+	(IPCUApnTypemask, apns with type-mask, MMS/MMSC, IMSConfig), added to see
+	whether an iPhone honours any of them when they arrive in a profile.
+	Expected result: iOS ignores the undocumented keys.
+-->
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>AttachAPN</key>
+			<dict>
+				<key>Name</key>
+				<string>internet</string>
+				<key>AllowedProtocolMask</key>
+				<integer>1</integer>
+			</dict>
+			<key>APNs</key>
+			<array>
+				<dict>
+					<key>Name</key>
+					<string>internet</string>
+					<key>AllowedProtocolMask</key>
+					<integer>1</integer>
+					<key>type-mask</key>
+					<integer>49</integer>
+				</dict>
+				<dict>
+					<key>Name</key>
+					<string>mms</string>
+					<key>AllowedProtocolMask</key>
+					<integer>1</integer>
+					<key>type-mask</key>
+					<integer>4</integer>
+				</dict>
+			</array>
+			<key>IPCUApnTypemask</key>
+			<integer>53</integer>
+			<key>apns</key>
+			<array>
+				<dict>
+					<key>apn</key>
+					<string>internet</string>
+					<key>username</key>
+					<string></string>
+					<key>password</key>
+					<string></string>
+					<key>type-mask</key>
+					<integer>49</integer>
+				</dict>
+				<dict>
+					<key>apn</key>
+					<string>mms</string>
+					<key>username</key>
+					<string></string>
+					<key>password</key>
+					<string></string>
+					<key>type-mask</key>
+					<integer>4</integer>
+				</dict>
+			</array>
+			<key>MMS</key>
+			<dict>
+				<key>MMSC</key>
+				<string>http://mms.media</string>
+			</dict>
+			<key>IMSConfig</key>
+			<dict>
+				<key>Voice</key>
+				<dict>
+					<key>EnableVolteByDefault</key>
+					<true/>
+				</dict>
+			</dict>
+			<key>PayloadType</key>
+			<string>com.apple.cellular</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>PayloadIdentifier</key>
+			<string>com.example.apn.fulltest.cellular</string>
+			<key>PayloadUUID</key>
+			<string>6C0CB5C3-BADB-408D-A8F5-010AEC37BE0D</string>
+			<key>PayloadDisplayName</key>
+			<string>Mobile settings (test)</string>
+		</dict>
+	</array>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+	<key>PayloadIdentifier</key>
+	<string>com.example.apn.fulltest</string>
+	<key>PayloadUUID</key>
+	<string>1FAB72D0-C203-49B5-B2B6-9C2B9000ED15</string>
+	<key>PayloadDisplayName</key>
+	<string>Full settings test (internet, hotspot, MMS, VoLTE)</string>
+	<key>PayloadOrganization</key>
+	<string>Telavox AB</string>
+	<key>PayloadDescription</key>
+	<string>Experiment: internet and MMS APNs plus carrier-format keys for hotspot, MMSC and VoLTE.</string>
+</dict>
+</plist>
